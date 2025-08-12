@@ -1,0 +1,440 @@
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Matheus Fernandes</title>
+  <meta name="description" content="Portfólio UI moderno com animações, design minimalista." />
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f7f7fb;
+      --card: rgba(255,255,255,0.85);
+      --muted: #6b7280;
+      --accent: #5b21b6;
+      --accent-2: #06b6d4;
+      --glass: rgba(255,255,255,0.4);
+      --shadow: 0 10px 30px rgba(15,23,42,0.06);
+      --radius: 14px;
+      --accent-contrast: #fff;
+      --text: #0b1220;
+      --fade-duration: 0.6s;
+    }
+    .dark{
+      --bg: linear-gradient(180deg,#071022,#071022 40%);
+      --card: rgba(12,17,28,0.8);
+      --muted: #9ca3af;
+      --accent: #7c3aed;
+      --accent-2: #06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --shadow: 0 12px 36px rgba(2,6,23,0.6);
+      --accent-contrast: #e6eef8;
+      --text: #e6eef8;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0;overflow-x:hidden;}
+    body{
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      transition: background .35s ease, color .35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wrap{max-width:1120px;margin:28px auto;padding:20px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#fb7185);
+      display:flex;align-items:center;justify-content:center;color:var(--accent-contrast);
+      font-weight:800;font-size:18px;box-shadow:var(--shadow);
+      transform-origin:center center;
+      animation:logoPulse 3500ms infinite ease-in-out;
+    }
+    h1{margin:0;font-size:18px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:10px;background:var(--card);
+      box-shadow:var(--shadow);border:1px solid rgba(10,10,10,0.03);
+      cursor:pointer;text-decoration:none;color:inherit;font-weight:600;
+      transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn.ghost{background:transparent;box-shadow:none;border:1px solid rgba(100,100,120,0.06)}
+    .btn.small{padding:8px 10px;font-size:14px}
+    .btn.icon { padding:8px; width:40px; height:40px; justify-content:center; }
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:24px}
+    .intro{
+      padding:24px;border-radius:var(--radius);
+      background:linear-gradient(180deg,var(--card),var(--glass));
+      box-shadow:var(--shadow);backdrop-filter:blur(8px);
+      opacity:0;transform:translateY(16px);transition:opacity var(--fade-duration) ease,transform var(--fade-duration) ease;
+    }
+    .intro.in-view{opacity:1;transform:none}
+    .intro h2{font-size:30px;margin:0 0 8px;line-height:1.05}
+    .intro h2 .typewriter-cursor{display:inline-block;width:2px;height:1.05em;background:var(--text);margin-left:6px;vertical-align:middle;animation:blink 900ms steps(2,start) infinite}
+    .intro p{margin:0;color:var(--muted);line-height:1.6}
+
+    .profile-card{
+      padding:18px;border-radius:14px;background:linear-gradient(180deg,var(--card),var(--glass));
+      box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;
+      backdrop-filter:blur(6px);opacity:0;transform:translateY(16px);transition:opacity var(--fade-duration) ease .2s,transform var(--fade-duration) ease .2s;
+      text-align:center;
+    }
+    .profile-card.in-view{opacity:1;transform:none}
+    .avatar{width:120px;height:120px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:34px;color:white;background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 6px 20px rgba(0,0,0,0.18)}
+    .muted{color:var(--muted);font-size:14px}
+
+    .socials{display:flex;gap:8px;justify-content:center}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.05);background:transparent;font-size:13px}
+
+    /* Projects */
+    section.projects{margin-top:28px;opacity:0;transform:translateY(12px);transition:opacity var(--fade-duration) ease .4s,transform var(--fade-duration) ease .4s}
+    section.projects.in-view{opacity:1;transform:none}
+    .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .card{
+      background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);
+      border:1px solid rgba(10,10,10,0.03);transition:transform .25s ease,box-shadow .25s ease;
+      cursor:default;display:flex;flex-direction:column;align-items:center;text-align:center;
+      opacity:0;transform:translateY(12px);
+      min-height:320px;
+      user-select:none;
+    }
+    .card.in-view{opacity:1;transform:none}
+    .card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 50px rgba(91,33,182,0.18)}
+    .project-illustration{width:100%;height:160px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:48px;color:white;font-weight:800;margin-bottom:12px;user-select:none;transition:transform .35s ease}
+    .project-illustration.react{background:#61dafb;color:#000}
+    .project-illustration.node{background:#68a063}
+    .project-illustration.nextjs{background:#111}
+    .project-illustration.chartjs{background:#f5732e}
+    .project-illustration.uiux{background:#a78bfa}
+    .project-illustration.mysql{background:#00758f}
+    .project-illustration.js{background:#f7df1e;color:#000}
+    .project-illustration.python{background:#306998}
+    .project-illustration.django{background:#092e20}
+    .project-illustration.aws{background:#ff9900;color:#000}
+    .project-illustration.flutter{background:#02569b}
+    .project-illustration.typescript{background:#3178c6}
+
+    .tags{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;font-weight:700;color:white}
+    .tag.react{background:#0b63a9}
+    .tag.node{background:#107f3e}
+    .tag.nextjs{background:#111}
+    .tag.mysql{background:#00758f}
+    .tag.uiux{background:#6d28d9}
+    .tag.python{background:#306998}
+    .tag.django{background:#092e20}
+    .tag.aws{background:#ff9900;color:#000}
+    .tag.flutter{background:#02569b}
+    .tag.typescript{background:#3178c6}
+    .card-actions{display:none;margin-top:12px}
+
+    /* New cards container (substitui about/contact) */
+    .new-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .info-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);text-align:left;transition:transform .2s ease;min-height:180px;display:flex;flex-direction:column;justify-content:center;}
+    .info-card h4{margin:0 0 6px}
+    .info-card p{margin:0;color:var(--muted);font-size:14px}
+    .info-emoji{font-size:28px;margin-right:10px;display:inline-block;vertical-align:middle;transform-origin:center center}
+
+    /* Skill bars */
+    .skills{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+    .skill-row{display:flex;align-items:center;gap:12px}
+    .skill-name{width:120px;font-weight:700;font-size:13px}
+    .skill-bar{flex:1;height:10px;background:rgba(0,0,0,0.06);border-radius:999px;overflow:hidden}
+    .skill-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+
+    /* Emoji animations */
+    .emoji-bounce{display:inline-block;animation:emojiPop 700ms cubic-bezier(.2,.9,.2,1) both}
+    .emoji-rotate{display:inline-block;animation:emojiRotate 900ms ease both}
+    @keyframes emojiPop {
+      0%{transform:translateY(8px) scale(.9);opacity:0}
+      60%{transform:translateY(-6px) scale(1.12);opacity:1}
+      100%{transform:translateY(0) scale(1)}
+    }
+    @keyframes emojiRotate {
+      0%{transform:rotate(-18deg) scale(.95);opacity:0}
+      80%{transform:rotate(12deg) scale(1.06);opacity:1}
+      100%{transform:rotate(0) scale(1)}
+    }
+
+    /* Typewriter cursor */
+    @keyframes blink{50%{opacity:0}}
+
+    /* Footer */
+    footer{margin-top:36px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .new-cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:1fr}
+      .new-cards{grid-template-columns:1fr}
+      .logo{width:48px;height:48px}
+      .avatar{width:96px;height:96px}
+      .intro h2{font-size:22px}
+    }
+
+    /* micro animations */
+    @keyframes fadeInUp {
+      0%{opacity:0;transform:translateY(10px)}
+      100%{opacity:1;transform:translateY(0)}
+    }
+    @keyframes logoPulse {
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.06)}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" title="Logo Matheus Fernandes">MF</div>
+        <div>
+          <h1>Matheus Fernandes</h1>
+          <p class="lead">Desenvolvedor • UI/UX • Full-Stack</p>
+        </div>
+      </div>
+
+      <nav>
+        <button id="themeToggle" class="btn icon" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+        <a class="btn small" href="/resume.pdf" download>Baixar CV</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro" data-reveal>
+          <h2>
+            <span id="typewriter-text" aria-hidden="true"></span>
+            <span class="typewriter-cursor" aria-hidden="true"></span>
+          </h2>
+          <p>Crio soluções digitais modernas e funcionais — foco em design, performance e experiência do usuário.</p>
+
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href="#projects">Ver Projetos</a>
+            <a class="btn ghost" href="#" onclick="openHire()" aria-label="Contratar">Contratar</a>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">UI/UX</span>
+          </div>
+        </div>
+
+        <aside class="profile-card" data-reveal>
+          <div class="avatar" aria-hidden="true">MF</div>
+          <h3>Matheus Fernandes</h3>
+          <p class="muted">Desenvolvedor Full-Stack</p>
+          <p style="font-size:14px; color: var(--muted); max-width:280px; margin:0 auto;">
+            Sou apaixonado por criar produtos digitais que unem design elegante e alta performance. Com experiência em front-end e back-end, busco entregar soluções completas e funcionais para meus clientes.
+          </p>
+
+          <div class="socials" aria-label="Redes sociais" style="margin-top:12px;">
+            <a class="btn small ghost" href="#" aria-label="GitHub">GitHub</a>
+            <a class="btn small ghost" href="#" aria-label="LinkedIn">LinkedIn</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" class="projects" data-reveal>
+        <div class="section-header">
+          <h3>Projetos</h3>
+        </div>
+        <div class="grid">
+          <div class="card" tabindex="0" aria-label="Projeto Dashboard de Vistorias">
+            <div class="project-illustration react" aria-hidden="true">⚙️</div>
+            <h4>Dashboard de Vistorias</h4>
+            <p>Painel para gerenciar vistorias, com filtros, mapas e exportação.</p>
+            <div class="tags">
+              <span class="tag react">React</span>
+              <span class="tag node">Node.js</span>
+              <span class="tag mysql">MySQL</span>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" aria-label="Projeto E-commerce Ferramentas">
+            <div class="project-illustration nextjs" aria-hidden="true">🛒</div>
+            <h4>E-commerce Ferramentas</h4>
+            <p>Loja online com catálogo, carrinho e pagamentos integrados.</p>
+            <div class="tags">
+              <span class="tag nextjs">Next.js</span>
+              <span class="tag node">Node.js</span>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" aria-label="Projeto Dashboard Saúde">
+            <div class="project-illustration chartjs" aria-hidden="true">📊</div>
+            <h4>Dashboard Saúde</h4>
+            <p>KPIs, relatórios e gráficos interativos para área de saúde.</p>
+            <div class="tags">
+              <span class="tag chartjs">Chart.js</span>
+              <span class="tag react">React</span>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" aria-label="Projeto Landing Page UI/UX">
+            <div class="project-illustration uiux" aria-hidden="true">🎨</div>
+            <h4>Landing Page UI/UX</h4>
+            <p>Design e prototipação com foco em conversão e acessibilidade.</p>
+            <div class="tags">
+              <span class="tag uiux">UI/UX</span>
+              <span class="tag react">React</span>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" aria-label="Projeto Sistema de Estoque">
+            <div class="project-illustration mysql" aria-hidden="true">📦</div>
+            <h4>Sistema de Estoque</h4>
+            <p>Controle de inventário, relatórios e integração com ERP.</p>
+            <div class="tags">
+              <span class="tag mysql">MySQL</span>
+              <span class="tag node">Node.js</span>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" aria-label="Projeto Automação de Processos">
+            <div class="project-illustration python" aria-hidden="true">🐍</div>
+            <h4>Automação de Processos</h4>
+            <p>Scripts Python para automatizar tarefas repetitivas e otimizar fluxos.</p>
+            <div class="tags">
+              <span class="tag python">Python</span>
+              <span class="tag django">Django</span>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" aria-label="Projeto Infraestrutura Cloud">
+            <div class="project-illustration aws" aria-hidden="true">☁️</div>
+            <h4>Infraestrutura Cloud</h4>
+            <p>Configuração e deploy de aplicações escaláveis na AWS.</p>
+            <div class="tags">
+              <span class="tag aws">AWS</span>
+              <span class="tag node">Node.js</span>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" aria-label="Projeto App Mobile Flutter">
+            <div class="project-illustration flutter" aria-hidden="true">📱</div>
+            <h4>App Mobile Flutter</h4>
+            <p>Aplicativo cross-platform com Flutter para Android e iOS.</p>
+            <div class="tags">
+              <span class="tag flutter">Flutter</span>
+              <span class="tag uiux">UI/UX</span>
+            </div>
+          </div>
+
+          <div class="card" tabindex="0" aria-label="Projeto Plataforma SaaS">
+            <div class="project-illustration typescript" aria-hidden="true">🟦</div>
+            <h4>Plataforma SaaS</h4>
+            <p>Desenvolvimento de plataforma SaaS com TypeScript e React.</p>
+            <div class="tags">
+              <span class="tag typescript">TypeScript</span>
+              <span class="tag react">React</span>
+              <span class="tag node">Node.js</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Matheus Fernandes — Feito com
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const themeToggleBtn = document.getElementById('themeToggle');
+    function isDark(){ return document.documentElement.classList.contains('dark'); }
+    function setDark(enabled){
+      if(enabled) document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+      themeToggleBtn.textContent = enabled ? '☀️' : '🌙';
+      localStorage.setItem('theme', enabled ? 'dark' : 'light');
+    }
+    (function(){
+      const saved = localStorage.getItem('theme');
+      setDark(saved === 'dark');
+    })();
+    themeToggleBtn.addEventListener('click', () => setDark(!isDark()));
+
+    const typeTarget = document.getElementById('typewriter-text');
+    const phrases = ["Olá, eu sou Matheus — eu crio produtos digitais.", "Design limpo. Código limpo. Resultados reais."];
+    let tIndex = 0, charIndex = 0, forward = true, loopDelay = 1200;
+
+    function typeLoop(){
+      const current = phrases[tIndex % phrases.length];
+      if(forward){
+        charIndex++;
+        typeTarget.textContent = current.slice(0, charIndex);
+        if(charIndex === current.length){
+          forward = false;
+          setTimeout(typeLoop, loopDelay);
+          return;
+        }
+      } else {
+        charIndex--;
+        typeTarget.textContent = current.slice(0, charIndex);
+        if(charIndex === 0){
+          forward = true;
+          tIndex++;
+        }
+      }
+      setTimeout(typeLoop, forward ? 40 : 18);
+    }
+    setTimeout(typeLoop, 400);
+
+    const revealElements = document.querySelectorAll('[data-reveal]');
+    const cards = document.querySelectorAll('.card');
+    const infoCards = document.querySelectorAll('.info-card');
+    const observerOpts = { root: null, rootMargin: '0px', threshold: 0.12 };
+
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          const fills = entry.target.querySelectorAll('.skill-fill');
+          fills.forEach(fill => {
+            const v = parseInt(fill.getAttribute('data-skill') || '0', 10);
+            setTimeout(() => { fill.style.width = v + '%'; }, 120);
+          });
+          obs.unobserve(entry.target);
+        }
+      });
+    }, observerOpts);
+
+    revealElements.forEach(el => revealObserver.observe(el));
+    cards.forEach(c => revealObserver.observe(c));
+    infoCards.forEach(ic => revealObserver.observe(ic));
+
+    window.openHire = function(){
+      alert('Obrigado! Você pode me contatar em: matheusfernandesxlx@gmail.com • Responderei em até 48h.');
+    };
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
